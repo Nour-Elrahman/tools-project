@@ -1,0 +1,34 @@
+PASS tests/RegistrationSystem.test.js
+  RegistrationSystem
+    addStudent
+      ΓêÜ adds a valid student (6 ms)
+      ΓêÜ rejects a duplicate student id (11 ms)
+      ΓêÜ rejects missing name (5 ms)
+    addCourse
+      ΓêÜ adds a valid course (1 ms)
+      ΓêÜ rejects a duplicate course code (2 ms)
+      ΓêÜ rejects an invalid capacity (2 ms)
+    getAvailableCourses
+      ΓêÜ lists courses that have free seats (1 ms)
+      ΓêÜ hides a course once it is full (2 ms)
+    registerStudent
+      ΓêÜ registers a student successfully (2 ms)
+      ΓêÜ fails for an unknown student (3 ms)
+      ΓêÜ fails for an unknown course (3 ms)
+      ΓêÜ fails when already registered (1 ms)
+      ΓêÜ fails when the course is full (1 ms)
+    getStudentCourses
+      ΓêÜ returns an empty list for a new student (1 ms)
+      ΓêÜ fails for an unknown student (1 ms)
+
+-----------------------|---------|----------|---------|---------|-------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------------|---------|----------|---------|---------|-------------------
+All files              |   97.43 |    92.59 |     100 |   97.36 |                   
+ RegistrationSystem.js |   97.43 |    92.59 |     100 |   97.36 | 23                
+-----------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        1.815 s
+Ran all test suites.
