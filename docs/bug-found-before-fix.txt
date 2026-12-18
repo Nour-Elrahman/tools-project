@@ -1,0 +1,26 @@
+FAIL tests/validation.test.js
+  ● Input validation › addStudent rejects a name made only of spaces
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "required"
+
+    Received function did not throw
+
+       9 |
+      10 |   test("addStudent rejects a name made only of spaces", () => {
+    > 11 |     expect(() => system.addStudent("S3", "   ")).toThrow("required");
+         |                                                  ^
+      12 |   });
+      13 |
+      14 |   test("addCourse rejects missing course data", () => {
+
+      at Object.toThrow (tests/validation.test.js:11:50)
+
+PASS tests/RegistrationSystem.test.js
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 16 passed, 17 total
+Snapshots:   0 total
+Time:        1.398 s
+Ran all test suites.
