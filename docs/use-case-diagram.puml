@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor Administrator
+rectangle "Student Course Registration System" {
+  usecase "Add a student" as UC1
+  usecase "Add a course" as UC2
+  usecase "Display available courses" as UC3
+  usecase "Register a student in a course" as UC4
+  usecase "Display a student's registered courses" as UC5
+}
+Administrator --> UC1
+Administrator --> UC2
+Administrator --> UC3
+Administrator --> UC4
+Administrator --> UC5
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+class RegistrationSystem {
+  - students : Map
+  - courses : Map
+  - registrations : Map
+  + addStudent(id, name) : Student
+  + addCourse(code, name, capacity) : Course
+  + getAvailableCourses() : Course[]
+  + registerStudent(studentId, courseCode) : void
+  + getStudentCourses(studentId) : Course[]
+}
+class Student {
+  + id : string
+  + name : string
+}
+class Course {
+  + code : string
+  + name : string
+  + capacity : number
+  + enrolled : number
+}
+class Cli
+RegistrationSystem "1" o-- "*" Student : manages
+RegistrationSystem "1" o-- "*" Course : manages
+Student "*" -- "*" Course : registered in
+Cli --> RegistrationSystem : uses
+@enduml
