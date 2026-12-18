@@ -6,7 +6,7 @@ class RegistrationSystem {
   }
 
   addStudent(id, name) {
-    if (!id || !name) {
+    if (!id || !name || !String(name).trim()) {
       throw new Error("Student id and name are required");
     }
     if (this.students.has(id)) {
@@ -19,7 +19,7 @@ class RegistrationSystem {
   }
 
   addCourse(code, name, capacity = 30) {
-    if (!code || !name) {
+    if (!code || !name || !String(name).trim()) {
       throw new Error("Course code and name are required");
     }
     if (!Number.isInteger(capacity) || capacity < 1) {
