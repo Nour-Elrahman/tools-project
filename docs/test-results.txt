@@ -1,34 +1,14 @@
+PASS tests/validation.test.js
 PASS tests/RegistrationSystem.test.js
-  RegistrationSystem
-    addStudent
-      √ adds a valid student (6 ms)
-      √ rejects a duplicate student id (18 ms)
-      √ rejects missing name (1 ms)
-    addCourse
-      √ adds a valid course
-      √ rejects a duplicate course code (1 ms)
-      √ rejects an invalid capacity (1 ms)
-    getAvailableCourses
-      √ lists courses that have free seats (1 ms)
-      √ hides a course once it is full (1 ms)
-    registerStudent
-      √ registers a student successfully (2 ms)
-      √ fails for an unknown student (1 ms)
-      √ fails for an unknown course (1 ms)
-      √ fails when already registered (1 ms)
-      √ fails when the course is full (1 ms)
-    getStudentCourses
-      √ returns an empty list for a new student (1 ms)
-      √ fails for an unknown student (1 ms)
-
 -----------------------|---------|----------|---------|---------|-------------------
 File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -----------------------|---------|----------|---------|---------|-------------------
-All files              |   97.43 |    92.59 |     100 |   97.36 |                   
- RegistrationSystem.js |   97.43 |    92.59 |     100 |   97.36 | 23                
+All files              |     100 |      100 |     100 |     100 |                   
+ RegistrationSystem.js |     100 |      100 |     100 |     100 |                   
 -----------------------|---------|----------|---------|---------|-------------------
-Test Suites: 1 passed, 1 total
-Tests:       15 passed, 15 total
+
+Test Suites: 2 passed, 2 total
+Tests:       17 passed, 17 total
 Snapshots:   0 total
-Time:        1.21 s, estimated 2 s
+Time:        3.699 s
 Ran all test suites.
