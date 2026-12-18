@@ -10,5 +10,5 @@ module.exports = [
       globals: { ...globals.node, ...globals.jest },
     },
   },
-  { ignores: ["node_modules/"] },
+  { ignores: ["node_modules/", "coverage/"] },
 ];
