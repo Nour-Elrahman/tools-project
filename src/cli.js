@@ -14,6 +14,7 @@ const MENU = `
 3. Display available courses
 4. Register a student in a course
 5. Display a student's registered courses
+6. List all students
 0. Exit
 `;
 
@@ -63,6 +64,16 @@ async function handle(choice) {
         console.log("No registered courses.");
       }
       courses.forEach((c) => console.log(`${c.code} - ${c.name}`));
+      break;
+    }
+    case "6": {
+      const students = system.getAllStudents();
+      if (students.length === 0) {
+        console.log("No students found.");
+      }
+      students.forEach((student) =>
+        console.log(`${student.id} - ${student.name}`)
+      );
       break;
     }
     default:

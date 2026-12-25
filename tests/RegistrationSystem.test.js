@@ -53,6 +53,23 @@ describe("RegistrationSystem", () => {
     });
   });
 
+  describe("getAllStudents", () => {
+    test("returns all students with their ids and names", () => {
+      system.addStudent("S2", "Lina");
+
+      expect(system.getAllStudents()).toEqual([
+        { id: "S1", name: "Ahmad" },
+        { id: "S2", name: "Lina" },
+      ]);
+    });
+
+    test("returns an empty list when there are no students", () => {
+      system = new RegistrationSystem();
+
+      expect(system.getAllStudents()).toEqual([]);
+    });
+  });
+
   describe("registerStudent", () => {
     test("registers a student successfully", () => {
       system.registerStudent("S1", "CS101");
