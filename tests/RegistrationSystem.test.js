@@ -81,7 +81,28 @@ describe("RegistrationSystem", () => {
       expect(() => system.registerStudent("S3", "CS101")).toThrow("full");
     });
   });
+  describe("unregisterStudent", () => {
+    test("unregisters a student successfully", () => {
+      system.registerStudent("S1", "CS101");
 
+      system.unregisterStudent("S1", "CS101");
+
+      expect(system.getStudentCourses("S1")).toHaveLength(0);
+      expect(system.courses.get("CS101").enrolled).toBe(0);
+    });
+
+    test("fails for an unknown student", () => {
+      expect(() => system.unregisterStudent("S99", "CS101")).toThrow("not found");
+    });
+
+    test("fails for an unknown course", () => {
+      expect(() => system.unregisterStudent("S1", "XX999")).toThrow("not found");
+    });
+
+    test("fails when the student is not registered in the course", () => {
+      expect(() => system.unregisterStudent("S1", "CS101")).toThrow("not registered");
+    });
+  });
   describe("getStudentCourses", () => {
     test("returns an empty list for a new student", () => {
       expect(system.getStudentCourses("S1")).toEqual([]);

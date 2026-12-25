@@ -1,3 +1,4 @@
+
 const readline = require("readline");
 const RegistrationSystem = require("./RegistrationSystem");
 
@@ -14,6 +15,7 @@ const MENU = `
 3. Display available courses
 4. Register a student in a course
 5. Display a student's registered courses
+6. Unregister a student from a course
 0. Exit
 `;
 
@@ -30,6 +32,7 @@ async function handle(choice) {
       console.log(`Added student ${student.name} (${student.id})`);
       break;
     }
+
     case "2": {
       const code = (await ask("Course code: ")).trim();
       const name = (await ask("Course name: ")).trim();
@@ -39,6 +42,7 @@ async function handle(choice) {
       console.log(`Added course ${course.code} - ${course.name}`);
       break;
     }
+
     case "3": {
       const courses = system.getAvailableCourses();
       if (courses.length === 0) {
@@ -49,6 +53,7 @@ async function handle(choice) {
       );
       break;
     }
+
     case "4": {
       const studentId = (await ask("Student id: ")).trim();
       const courseCode = (await ask("Course code: ")).trim();
@@ -56,6 +61,7 @@ async function handle(choice) {
       console.log(`Registered ${studentId} in ${courseCode}`);
       break;
     }
+
     case "5": {
       const studentId = (await ask("Student id: ")).trim();
       const courses = system.getStudentCourses(studentId);
@@ -65,6 +71,15 @@ async function handle(choice) {
       courses.forEach((c) => console.log(`${c.code} - ${c.name}`));
       break;
     }
+
+    case "6": {
+      const studentId = (await ask("Student id: ")).trim();
+      const courseCode = (await ask("Course code: ")).trim();
+      system.unregisterStudent(studentId, courseCode);
+      console.log(`Unregistered ${studentId} from ${courseCode}`);
+      break;
+    }
+
     default:
       console.log("Invalid choice, try again.");
   }
