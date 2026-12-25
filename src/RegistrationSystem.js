@@ -56,6 +56,26 @@ class RegistrationSystem {
     course.enrolled += 1;
   }
 
+  unregisterStudent(studentId, courseCode) {
+    if (!this.students.has(studentId)) {
+      throw new Error(`Student ${studentId} not found`);
+    }
+
+    const course = this.courses.get(courseCode);
+    if (!course) {
+      throw new Error(`Course ${courseCode} not found`);
+    }
+
+    const registered = this.registrations.get(studentId);
+
+    if (!registered.has(courseCode)) {
+      throw new Error(`Student ${studentId} is not registered in ${courseCode}`);
+    }
+
+    registered.delete(courseCode);
+    course.enrolled -= 1;
+  }
+
   getStudentCourses(studentId) {
     if (!this.students.has(studentId)) {
       throw new Error(`Student ${studentId} not found`);
