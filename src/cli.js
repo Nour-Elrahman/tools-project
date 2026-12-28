@@ -1,3 +1,4 @@
+
 const readline = require("readline");
 const RegistrationSystem = require("./RegistrationSystem");
 
@@ -42,6 +43,7 @@ async function handle(choice) {
       );
       break;
     }
+
     case "2": {
       const code = (await ask("Course code: ")).trim();
       const name = (await ask("Course name: ")).trim();
@@ -53,6 +55,7 @@ async function handle(choice) {
       );
       break;
     }
+
     case "3": {
       const courses = system.getAvailableCourses();
       if (courses.length === 0) {
@@ -65,6 +68,7 @@ async function handle(choice) {
       );
       break;
     }
+
     case "4": {
       const studentId = (await ask("Student id: ")).trim();
       const courseCode = (await ask("Course code: ")).trim();
@@ -74,6 +78,7 @@ async function handle(choice) {
       );
       break;
     }
+
     case "5": {
       const studentId = (await ask("Student id: ")).trim();
       const courses = system.getStudentCourses(studentId);
@@ -95,6 +100,15 @@ async function handle(choice) {
       );
       break;
     }
+
+    case "6": {
+      const studentId = (await ask("Student id: ")).trim();
+      const courseCode = (await ask("Course code: ")).trim();
+      system.unregisterStudent(studentId, courseCode);
+      console.log(`Unregistered ${studentId} from ${courseCode}`);
+      break;
+    }
+
     default:
       console.log(`${COLORS.red}Invalid choice, try again.${COLORS.reset}`);
   }
