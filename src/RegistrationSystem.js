@@ -37,6 +37,10 @@ class RegistrationSystem {
     return [...this.courses.values()].filter((c) => c.enrolled < c.capacity);
   }
 
+  getAllStudents() {
+    return [...this.students.values()];
+  }
+
   registerStudent(studentId, courseCode) {
     if (!this.students.has(studentId)) {
       throw new Error(`Student ${studentId} not found`);

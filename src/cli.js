@@ -85,6 +85,16 @@ async function handle(choice) {
       );
       break;
     }
+    case "6": {
+      const students = system.getAllStudents();
+      if (students.length === 0) {
+        console.log("No students found.");
+      }
+      students.forEach((student) =>
+        console.log(`${student.id} - ${student.name}`)
+      );
+      break;
+    }
     default:
       console.log(`${COLORS.red}Invalid choice, try again.${COLORS.reset}`);
   }
