@@ -1,6 +1,14 @@
 const readline = require("readline");
 const RegistrationSystem = require("./RegistrationSystem");
 
+const COLORS = {
+  reset: "\x1b[0m",
+  green: "\x1b[32m",
+  red: "\x1b[31m",
+  cyan: "\x1b[36m",
+  yellow: "\x1b[33m",
+};
+
 const system = new RegistrationSystem();
 const rl = readline.createInterface({
   input: process.stdin,
@@ -8,17 +16,19 @@ const rl = readline.createInterface({
 });
 
 const MENU = `
-=== Student Course Registration System ===
-1. Add a student
-2. Add a course
-3. Display available courses
-4. Register a student in a course
-5. Display a student's registered courses
-0. Exit
+${COLORS.cyan}=== Student Course Registration System ===${COLORS.reset}
+${COLORS.cyan}1.${COLORS.reset} Add a student
+${COLORS.cyan}2.${COLORS.reset} Add a course
+${COLORS.cyan}3.${COLORS.reset} Display available courses
+${COLORS.cyan}4.${COLORS.reset} Register a student in a course
+${COLORS.cyan}5.${COLORS.reset} Display a student's registered courses
+${COLORS.cyan}0.${COLORS.reset} Exit
 `;
 
 function ask(question) {
-  return new Promise((resolve) => rl.question(question, resolve));
+  return new Promise((resolve) =>
+    rl.question(`${COLORS.yellow}${question}${COLORS.reset}`, resolve)
+  );
 }
 
 async function handle(choice) {
@@ -27,7 +37,9 @@ async function handle(choice) {
       const id = (await ask("Student id: ")).trim();
       const name = (await ask("Student name: ")).trim();
       const student = system.addStudent(id, name);
-      console.log(`Added student ${student.name} (${student.id})`);
+      console.log(
+        `${COLORS.green}Added student ${student.name} (${student.id})${COLORS.reset}`
+      );
       break;
     }
     case "2": {
@@ -36,16 +48,20 @@ async function handle(choice) {
       const raw = (await ask("Capacity (default 30): ")).trim();
       const capacity = raw === "" ? 30 : Number(raw);
       const course = system.addCourse(code, name, capacity);
-      console.log(`Added course ${course.code} - ${course.name}`);
+      console.log(
+        `${COLORS.green}Added course ${course.code} - ${course.name}${COLORS.reset}`
+      );
       break;
     }
     case "3": {
       const courses = system.getAvailableCourses();
       if (courses.length === 0) {
-        console.log("No available courses.");
+        console.log(`${COLORS.yellow}No available courses.${COLORS.reset}`);
       }
       courses.forEach((c) =>
-        console.log(`${c.code} - ${c.name} (${c.enrolled}/${c.capacity})`)
+        console.log(
+          `${COLORS.cyan}${c.code}${COLORS.reset} - ${c.name} (${c.enrolled}/${c.capacity})`
+        )
       );
       break;
     }
@@ -53,20 +69,24 @@ async function handle(choice) {
       const studentId = (await ask("Student id: ")).trim();
       const courseCode = (await ask("Course code: ")).trim();
       system.registerStudent(studentId, courseCode);
-      console.log(`Registered ${studentId} in ${courseCode}`);
+      console.log(
+        `${COLORS.green}Registered ${studentId} in ${courseCode}${COLORS.reset}`
+      );
       break;
     }
     case "5": {
       const studentId = (await ask("Student id: ")).trim();
       const courses = system.getStudentCourses(studentId);
       if (courses.length === 0) {
-        console.log("No registered courses.");
+        console.log(`${COLORS.yellow}No registered courses.${COLORS.reset}`);
       }
-      courses.forEach((c) => console.log(`${c.code} - ${c.name}`));
+      courses.forEach((c) =>
+        console.log(`${COLORS.cyan}${c.code}${COLORS.reset} - ${c.name}`)
+      );
       break;
     }
     default:
-      console.log("Invalid choice, try again.");
+      console.log(`${COLORS.red}Invalid choice, try again.${COLORS.reset}`);
   }
 }
 
@@ -82,7 +102,7 @@ async function main() {
     try {
       await handle(choice);
     } catch (error) {
-      console.log(`Error: ${error.message}`);
+      console.log(`${COLORS.red}Error: ${error.message}${COLORS.reset}`);
     }
   }
   rl.close();
